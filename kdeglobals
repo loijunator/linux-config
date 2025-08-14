@@ -1,0 +1,11 @@
+[Colors:View]
+BackgroundNormal=#00000000
+
+[General]
+TerminalApplication=alacritty
+
+[Icons]
+Theme=BeautyLine
+
+[UiSettings]
+ColorScheme=Sweet

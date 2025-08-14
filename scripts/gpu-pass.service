@@ -1,0 +1,5 @@
+[Unit]
+Description=systemd service to passthrough GPU
+
+[Service]
+ExecStart=/home/loijun/.config/scripts/gpu-pass.sh

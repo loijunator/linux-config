@@ -1,0 +1,6 @@
+Biezen
+Coursera
+Shiller
+Stat110
+Strang
+checksum_v1 = 25ab1ebe658945ca09bcfc495365fca9

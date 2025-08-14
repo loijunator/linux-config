@@ -1,0 +1,38 @@
+#!/bin/sh
+
+#launcher
+
+$HOME/.config/bspwm/autostart.sh
+
+bspc monitor eDP -d I II III IV
+if [[ $(xrandr -q | grep 'HDMI-1-0 connected') ]]; then
+    xrandr --output 'eDP' --primary --mode 1920x1080 --rotate normal --output 'HDMI-1-0' --mode 1366x768 --rotate normal --right-of 'eDP'
+    # Workspaces
+    bspc monitor 'HDMI-1-0' -d V VI VII VIII 
+else
+    xrandr --output 'HDMI-1-0' --off
+    # Remove nodes
+    while bspc node @V: --kill; do
+        :
+    done
+    while bspc node @VI: --kill; do
+        :
+    done
+    while bspc node @VII: --kill; do
+        :
+    done
+    while bspc node @VIII: --kill; do
+        :
+    done
+    # Remove workspaces
+    bspc desktop -r V VI VII VIII
+    # Remove monitor
+    bspc monitor 'HDMI-1-0' -r
+fi
+
+bspc config border_width         2
+bspc config window_gap          12
+
+bspc config split_ratio          0.52
+bspc config borderless_monocle   true
+bspc config gapless_monocle      true
